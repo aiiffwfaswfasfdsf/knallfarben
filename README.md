@@ -7,6 +7,22 @@ crosshair is a click-through window in the middle of the main monitor with 42 sh
 switches the resolution while ROB RUN is running and back afterwards. The program loads nothing into
 the game and changes no game files. Whether a game allows overlays such as a crosshair depends on its rules.
 
+## Quick start (no EXE, not blocked by Windows)
+
+In PowerShell:
+
+    git clone https://github.com/aiiffwfaswfasfdsf/knallfarben
+    cd knallfarben
+    .\install
+    knall
+
+Open a **new** PowerShell window after `.\install`, then `knall` starts ROB RUN together with Knallfarben
+and `knall app` starts only the app. Update later with `git pull` inside the folder.
+
+Files from `git clone` are not marked by Windows as "downloaded from the internet", so PowerShell runs
+them without a block. (A ZIP downloaded in the browser is marked. Right-click the `.ps1` and `.cs` files in
+`no-exe` > Properties > "Unblock" in that case.) It runs through Windows' own signed `powershell.exe`, so
+Smart App Control does not block it either. If you move the folder, run `.\install` again.
 ## Which version to use
 
 - **no-EXE version** (folder [`no-exe`](no-exe)) — **not blocked by Windows Smart App Control**, because
