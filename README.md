@@ -15,6 +15,8 @@ the game and changes no game files. Whether a game allows overlays such as a cro
   block it. Build it with `cargo build --release`; the result is `target\release\knallfarben.exe`.
   `knallfarben.exe --launch` starts ROB RUN as well.
 
+**One-word command:** run `Install command.cmd` (in `no-exe`) once. After that, typing `knall` in a new PowerShell window starts ROB RUN together with Knallfarben, and `knall app` starts only the app.
+
 An unsigned EXE can only pass Smart App Control if it is signed with a certificate from the Microsoft
 Trusted Root Program, or if the feature is turned off. The no-EXE version avoids the problem entirely.
 

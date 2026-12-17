@@ -3,7 +3,39 @@
 # - Stretched: stellt die Windows-Aufloesung um, solange ROB RUN laeuft, und danach wieder zurueck.
 # Es wird nichts in das Spiel geladen und keine Spieldatei geaendert.
 # Wird das Fenster geschlossen, sind Farben und Aufloesung wieder normal.
-param([switch]$SelfTest, [int]$StepMs = 700, [switch]$TestDisplay, [switch]$Launch)
+param([switch]$SelfTest, [int]$StepMs = 700, [switch]$TestDisplay, [switch]$Launch, [switch]$InstallCommand)
+
+if ($InstallCommand) {
+    # Adds the one-word command "knall": a small .cmd file in %USERPROFILE%\bin, and that folder on your PATH
+    $bin = Join-Path $env:USERPROFILE 'bin'
+    $app = Join-Path $PSScriptRoot 'Knallfarben.ps1'
+    if ($app -match '[^\x20-\x7E]') { 'The folder name has special characters, which a .cmd file cannot hold. Move Knallfarben to a simpler folder.'; exit 1 }
+    New-Item -ItemType Directory -Force $bin | Out-Null
+    $lines = @(
+        '@echo off',
+        'rem knall = start ROB RUN together with Knallfarben. "knall app" = start only the app.',
+        ('set "APP=' + $app + '"'),
+        'powershell.exe -NoProfile -Command "if (Get-Item -LiteralPath $env:APP -Stream Zone.Identifier -ErrorAction SilentlyContinue) { exit 1 }"',
+        'if errorlevel 1 (',
+        '  echo Windows marked Knallfarben.ps1 as downloaded from the internet. Right-click it ^> Properties ^> tick "Unblock".',
+        '  exit /b 1',
+        ')',
+        'set "EXTRA=-Launch"',
+        'if /i "%~1"=="app" set "EXTRA="',
+        'start "" powershell.exe -NoProfile -STA -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "%APP%" %EXTRA%'
+    )
+    [IO.File]::WriteAllText((Join-Path $bin 'knall.cmd'), (($lines -join "`r`n") + "`r`n"), [Text.Encoding]::ASCII)
+    $path = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if (($path -split ';') -notcontains $bin) {
+        [Environment]::SetEnvironmentVariable('Path', ($path.TrimEnd(';') + ';' + $bin), 'User')
+        "Added $bin to your PATH."
+    }
+    "Created $bin\knall.cmd"
+    'Done. Open a NEW PowerShell window and type:  knall'
+    '  knall       starts ROB RUN together with Knallfarben'
+    '  knall app   starts only Knallfarben'
+    exit 0
+}
 
 $ErrorActionPreference = 'Stop'
 $GameProcess  = 'ROB RUN'
