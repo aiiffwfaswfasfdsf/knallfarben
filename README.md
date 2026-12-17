@@ -1,20 +1,23 @@
 # Knallfarben for ROB RUN
 
-Color filter, crosshair and automatic stretched resolution for Windows, written in Rust.
+Color filter, crosshair and automatic stretched resolution for Windows.
 
-- **Colors** use the Windows Magnification API, the same technique as the color filters in Windows.
-- **Crosshair** is a click-through window in the middle of the main monitor, with 42 shapes.
-- **Stretched** switches the resolution while ROB RUN is running and back afterwards.
+Colors use the Windows Magnification API (the same technique as the color filters in Windows), the
+crosshair is a click-through window in the middle of the main monitor with 42 shapes, and stretched
+switches the resolution while ROB RUN is running and back afterwards. The program loads nothing into
+the game and changes no game files. Whether a game allows overlays such as a crosshair depends on its rules.
 
-Colors and crosshair only show while ROB RUN is in front. Keep the window open or minimized while you
-play. Closing it resets everything. The program loads nothing into the game and changes no game files.
-Whether a game allows overlays such as a crosshair depends on its rules.
+## Which version to use
 
-## Build
+- **no-EXE version** (folder [`no-exe`](no-exe)) — **not blocked by Windows Smart App Control**, because
+  it has no EXE of its own and runs through Windows' own signed `powershell.exe`. Just run a `.cmd` file.
+- **Rust version** — ready-built [download/knallfarben.exe](download/knallfarben.exe), or build it yourself. A single `knallfarben.exe`. It is not signed, so Smart App Control may
+  block it. Build it with `cargo build --release`; the result is `target\release\knallfarben.exe`.
+  `knallfarben.exe --launch` starts ROB RUN as well.
 
-Install Rust from https://rustup.rs, then:
+An unsigned EXE can only pass Smart App Control if it is signed with a certificate from the Microsoft
+Trusted Root Program, or if the feature is turned off. The no-EXE version avoids the problem entirely.
 
-    cargo build --release
+## Build the Rust version
 
-The program is then at `target\release\knallfarben.exe`. It is not signed, so Windows Smart App Control
-may block it. `knallfarben.exe --launch` starts ROB RUN as well and closes itself after the game.
+Install Rust from https://rustup.rs, then `cargo build --release`.
